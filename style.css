@@ -1,0 +1,67 @@
+/* Force a light theme and prevent browser overrides */
+html {
+    color-scheme: light;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* A nice, clean sans-serif font */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enhancements for product and category cards */
+.product-card, .category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Cart animation */
+.cart-container {
+    transition: transform 0.3s ease-in-out;
+}
+
+#cartModal.hidden .cart-container {
+    transform: translateX(100%);
+}
+
+#cartModal .cart-overlay {
+    transition: opacity 0.3s ease-in-out;
+    opacity: 1;
+}
+
+#cartModal.hidden .cart-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toast-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Checkout Form Validation Style */
+.invalid-field {
+    border-color: #ef4444; /* red-500 */
+    --tw-ring-color: #ef4444;
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+/* --- NEW: Wishlist Active State --- */
+.wishlist-btn.active .feather-heart {
+    fill: #ef4444; /* red-500 */
+    stroke: #ef4444; /* red-500 */
+}
+/* --- NEW: Force Toast On Top --- */
+.toast-notification {
+    z-index: 9999;
+}
